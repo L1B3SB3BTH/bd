@@ -9,7 +9,7 @@ import com.pagoflex.compromisos.model.Pago;
 
 @Mapper(componentModel = "spring")
 public interface PagoMapper {
-
+    @Mapping(target = "pagoId", ignore = true)
     @Mapping(target = "compromiso", ignore = true)
     Pago toEntity(PagoRequestDTO dto);
 

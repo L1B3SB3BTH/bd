@@ -22,7 +22,7 @@ public class CompromisoResponseDTO {
 
     private LocalDate fechaVencimiento;
 
-    private Long estadoId;
+    private String estado;
 
     private LocalDateTime fechaRegistro;
 }

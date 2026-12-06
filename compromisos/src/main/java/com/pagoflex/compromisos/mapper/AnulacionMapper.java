@@ -13,5 +13,6 @@ public interface AnulacionMapper {
     AnulacionResponseDTO toDTO(Anulacion anulacion);
 
     @Mapping(target = "compromiso", ignore = true)
+    @Mapping(target = "fecha", ignore = true)
     Anulacion toEntity(AnulacionRequestDTO dto);
 }
