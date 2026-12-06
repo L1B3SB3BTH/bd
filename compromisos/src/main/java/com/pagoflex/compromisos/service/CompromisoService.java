@@ -26,6 +26,7 @@ public class CompromisoService {
     private final UsuarioClient usuarioClient;
     private final EmpresaClient empresaClient;
 
+
     // Get all
     public List<CompromisoResponseDTO> listarCompromisos(){
         return repository.findAll().stream().map(mapper::toDTO).toList();
@@ -54,6 +55,7 @@ public class CompromisoService {
 
         Compromiso compromiso = mapper.toEntity(dto);
 
+        compromiso.setEstado(EstadoCompromiso.PENDIENTE);
         compromiso.setFechaRegistro(LocalDateTime.now());
         compromiso.setFechaCambioEstado(LocalDateTime.now());
 
@@ -66,6 +68,18 @@ public class CompromisoService {
     public CompromisoResponseDTO actualizar(Long id, CompromisoRequestDTO request){
         Compromiso compromiso = repository.findById(id).orElseThrow(() -> new RuntimeException("No existe un compromiso con esa id"));
 
+        UsuarioResponseDTO usuario = usuarioClient.buscarUsuario(request.getUsuarioId());
+
+        if(usuario == null || !usuario.isActivo()){
+            throw new RuntimeException("Usuario no valido");
+        }
+
+        EmpresaResponseDTO empresa = empresaClient.buscarEmpresa(request.getEmpresaId());
+
+        if(empresa == null || !empresa.isActivo()){
+            throw new RuntimeException("Empresa no valida");
+        }
+
         compromiso.setUsuarioId(request.getUsuarioId());
         compromiso.setEmpresaId(request.getEmpresaId());
         compromiso.setConcepto(request.getConcepto());
@@ -73,7 +87,6 @@ public class CompromisoService {
         compromiso.setTotalCuotas(request.getTotalCuotas());
         compromiso.setMonto(request.getMonto());
         compromiso.setFechaVencimiento(request.getFechaVencimiento());
-        compromiso.setEstado(EstadoCompromiso.PENDIENTE);
         compromiso.setRecargoAplicado(request.getRecargoAplicado());
         compromiso.setEjecutivoId(request.getEjecutivoId());
 
